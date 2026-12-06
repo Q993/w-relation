@@ -1,0 +1,283 @@
+/**
+ * 深空主题全局样式。
+ * 分层星云背景（纯 CSS 渐变，无图片资源）+ 玻璃质感面板 + 星图舞台布局。
+ */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #05070f;
+  color: #e6ebf5;
+  overflow: hidden;
+}
+
+/* ---------- 应用骨架 ---------- */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* 嵌入模式：填满宿主容器而非视口（见 src/embed/wRelationEmbed.ts） */
+.app-shell.embedded {
+  height: 100%;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  z-index: 20;
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+/* 顶栏作品切换器（多作品管理） */
+.work-switcher {
+  min-width: 130px;
+  max-width: 220px;
+}
+
+.work-switcher .ant-select-selection-item {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 品牌菱形星标（纯 CSS，随主题渐变） */
+.brand-glyph {
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  border-radius: 3px;
+  background: linear-gradient(135deg, #63b3ff, #9d7bff 60%, #ff7ab8);
+  box-shadow: 0 0 14px rgba(99, 179, 255, 0.75), 0 0 30px rgba(157, 123, 255, 0.35);
+}
+
+.brand-title {
+  margin: 0 !important;
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  background: linear-gradient(100deg, #e8f1ff 10%, #8fc3ff 45%, #c9a6ff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.brand-sub {
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+/* 窄视口：副标题单行省略，避免纵向折行挤压顶栏 */
+@media (max-width: 860px) {
+  .brand-sub {
+    max-width: 120px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.app-main {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+/* ---------- 玻璃面板 ---------- */
+
+.glass {
+  background: rgba(11, 16, 32, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(124, 156, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(2, 4, 12, 0.45);
+}
+
+/* ---------- 三维星图舞台 ---------- */
+
+.graph-stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* 深空星云背景：多层 radial 星点 + 双侧星云晕 + 纵向渐变（星图画布透明叠加其上）。 */
+.graph-canvas-host {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 22px 34px, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 128px 92px, rgba(214, 226, 255, 0.65) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 210px 18px, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 302px 145px, rgba(200, 214, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 84px 198px, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 350px 250px, rgba(210, 190, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 258px 320px, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1400px 900px at 72% -8%, rgba(64, 110, 255, 0.18), transparent 62%),
+    radial-gradient(1200px 800px at 8% 108%, rgba(146, 84, 255, 0.14), transparent 62%),
+    radial-gradient(900px 700px at 96% 88%, rgba(46, 170, 255, 0.1), transparent 60%),
+    linear-gradient(180deg, #060a18 0%, #0a0f26 48%, #070b1c 100%);
+  background-size:
+    340px 340px, 340px 340px, 340px 340px, 340px 340px, 340px 340px, 340px 340px, 340px 340px,
+    100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.graph-canvas-host > div {
+  background: transparent !important;
+}
+
+/* three-render-objects 的内部容器需要显式尺寸 */
+.graph-canvas-host > div,
+.graph-canvas-host canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.graph-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.graph-toolbar {
+  position: absolute;
+  padding: 10px 12px;
+  pointer-events: auto;
+}
+
+.graph-toolbar-top {
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 268px;
+}
+
+.graph-stats {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.graph-toolbar-actions {
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.graph-legend {
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+}
+
+.legend-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 460px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: rgba(230, 238, 250, 0.82);
+}
+
+.legend-item i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.graph-loading {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(11, 16, 32, 0.7);
+  border: 1px solid rgba(124, 156, 255, 0.16);
+  pointer-events: none;
+}
+
+/* ---------- 空状态 ---------- */
+
+.empty-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.empty-card {
+  padding: 36px 48px;
+  text-align: center;
+  pointer-events: auto;
+  max-width: 460px;
+}
+
+/* ---------- 侧栏（Drawer）微调 ---------- */
+
+.rel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(124, 156, 255, 0.1);
+  border-radius: 6px;
+}
+
+.rel-row:hover {
+  background: rgba(63, 140, 255, 0.08);
+}
+
+/* 滚动条弱化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 156, 255, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
